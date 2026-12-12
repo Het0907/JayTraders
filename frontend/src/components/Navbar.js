@@ -488,10 +488,30 @@ import {
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [isHeaderHidden, setIsHeaderHidden] = useState(false);
     const location = useLocation();
 
     const dropdownRef = useRef(null);
     const dropdownBtnRef = useRef(null);
+
+    useEffect(() => {
+        const getScrollY = () => {
+            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            return Math.min(maxY, Math.max(0, window.scrollY));
+        };
+        let previousY = getScrollY();
+        setIsHeaderHidden(false);
+
+        function handleScroll() {
+            const currentY = getScrollY();
+            if (currentY === previousY) return;
+            setIsHeaderHidden(currentY > previousY);
+            previousY = currentY;
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [location.pathname]);
 
     // Listen for custom event to open product categories dropdown
     useEffect(() => {
@@ -583,193 +603,286 @@ const Navbar = () => {
         "jt-display relative group flex items-center gap-2 py-2 px-1 text-base lg:text-lg xl:text-xl 2xl:text-2xl font-extrabold uppercase tracking-wider text-[#14171A] transition-colors duration-200";
 
     return (
-        <header className="jt-nav sticky top-0 z-50 w-full bg-[#EEF0EC]">
+        <>
+            <header
+                onFocusCapture={() => setIsHeaderHidden(false)}
+                className={`jt-nav sticky top-0 z-50 w-full bg-[#EEF0EC] transition-transform duration-200 motion-reduce:transition-none ${
+                    isHeaderHidden && !isMenuOpen && !isDropdownOpen ? '-translate-y-full' : 'translate-y-0'
+                }`}
+            >
 
-            {/* Blueprint grid — desktop only, clear industrial backdrop */}
-            <div
-                className="hidden lg:block absolute inset-0 pointer-events-none opacity-[0.6]"
-                style={{
-                    backgroundImage:
-                        "linear-gradient(rgba(31,58,95,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(31,58,95,0.18) 1px, transparent 1px)",
-                    backgroundSize: "36px 36px",
-                }}
-            />
+                {/* Blueprint grid — desktop only, clear industrial backdrop */}
+                <div
+                    className="hidden lg:block absolute inset-0 pointer-events-none opacity-[0.6]"
+                    style={{
+                        backgroundImage:
+                            "linear-gradient(rgba(31,58,95,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(31,58,95,0.18) 1px, transparent 1px)",
+                        backgroundSize: "36px 36px",
+                    }}
+                />
 
-            {/* Full-Width Main Navbar Container */}
-            <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-12">
-                <div className="flex items-center justify-between h-16 sm:h-20 lg:h-24 2xl:h-28">
+                {/* Full-Width Main Navbar Container */}
+                <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+                    <div className="flex items-center justify-between h-16 sm:h-20 lg:h-24 2xl:h-28">
 
-                    {/* LEFT SECTION: Nav Links */}
-                    <div className="hidden lg:flex items-center space-x-4 xl:space-x-8 flex-1 justify-start">
-                        <Link
-                            to="/home"
-                            className={`${navBtnBase} ${
-                                isActiveLink('/home') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
-                            }`}
-                        >
-                            <Home className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
-                            <span className="whitespace-nowrap">Home</span>
-                            <span
-                                className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
-                                    isActiveLink('/home') ? 'w-full' : 'w-0 group-hover:w-full'
-                                }`}
-                            ></span>
-                        </Link>
-
-                        <Link
-                            to="/about"
-                            className={`${navBtnBase} ${
-                                isActiveLink('/about') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
-                            }`}
-                        >
-                            <Info className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
-                            <span className="whitespace-nowrap">About Us</span>
-                            <span
-                                className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
-                                    isActiveLink('/about') ? 'w-full' : 'w-0 group-hover:w-full'
-                                }`}
-                            ></span>
-                        </Link>
-
-                        <Link
-                            to="/contact"
-                            className={`${navBtnBase} ${
-                                isActiveLink('/contact') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
-                            }`}
-                        >
-                            <Phone className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
-                            <span className="whitespace-nowrap">Contact Us</span>
-                            <span
-                                className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
-                                    isActiveLink('/contact') ? 'w-full' : 'w-0 group-hover:w-full'
-                                }`}
-                            ></span>
-                        </Link>
-                    </div>
-
-                    {/* CENTER SECTION: Brand Lockup */}
-                    <div className="flex items-center justify-center flex-1 min-w-0">
-                        <Link
-                            to="/"
-                            className="flex items-center gap-2 sm:gap-3 group min-w-0"
-                        >
-                            <img
-                                src="/logo.png"
-                                alt="Jay Traders Logo"
-                                className="h-10 sm:h-16 lg:h-20 5xl:h-22 w-auto object-contain shrink-0 group-hover:scale-105 transition-transform duration-200"
-                            />
-                            <span className="jt-brand whitespace-nowrap text-2xl sm:text-3xl lg:text-6xl 3xl:text-5xl font-light text-[#C8102E] group-hover:text-[#a80d26] transition-all duration-200 tracking-wider drop-shadow-[0_1px_2px_rgba(200,16,46,0.15)]">
-                                Jay Traders
-                            </span>
-                        </Link>
-                    </div>
-
-                    {/* RIGHT SECTION: Brochure & Product Categories */}
-                    <div className="hidden lg:flex items-center justify-end space-x-4 xl:space-x-8 flex-1">
-
-                        <a
-                            href="/catalog/Catalogue-JayTraders.pdf"
-                            download="Catalogue-JayTraders.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`${navBtnBase} hover:text-[#C8102E]`}
-                        >
-                            <FileDown className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
-                            <span className="whitespace-nowrap">Brochure</span>
-                            <span className="absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 w-0 group-hover:w-full"></span>
-                        </a>
-
-                        <div className="relative">
-                            <button
-                                ref={dropdownBtnRef}
-                                onClick={toggleDropdown}
-                                className={`${navBtnBase} focus:outline-none ${
-                                    isDropdownOpen || location.pathname.startsWith('/category')
-                                        ? 'text-[#C8102E]'
-                                        : 'hover:text-[#C8102E]'
+                        {/* LEFT SECTION: Nav Links */}
+                        <div className="hidden lg:flex items-center space-x-4 xl:space-x-8 flex-1 justify-start">
+                            <Link
+                                to="/home"
+                                className={`${navBtnBase} ${
+                                    isActiveLink('/home') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
                                 }`}
                             >
-                                <Grid className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
-                                <span className="whitespace-nowrap">Product Categories</span>
-                                <ChevronDown className={`h-5 w-5 xl:h-6 xl:w-6 transition-transform duration-200 shrink-0 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                <Home className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
+                                <span className="whitespace-nowrap">Home</span>
                                 <span
                                     className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
-                                        isDropdownOpen || location.pathname.startsWith('/category') ? 'w-full' : 'w-0 group-hover:w-full'
+                                        isActiveLink('/home') ? 'w-full' : 'w-0 group-hover:w-full'
                                     }`}
                                 ></span>
-                            </button>
+                            </Link>
 
-                            {/* Dropdown Menu Panel — spec-sheet styling: square
-                                corners, hairline borders, icon squares instead
-                                of pastel rounded blobs, matches the category
-                                plates and ledger rows on the homepage. */}
-                            {isDropdownOpen && (
-                                <div
-                                    ref={dropdownRef}
-                                    className="absolute right-0 mt-3 w-[92vw] max-w-96 bg-white border border-[#14171A]/15 shadow-[0_25px_60px_-20px_rgba(20,23,26,0.35)] z-50 p-3.5 animate-fade-in"
+                            <Link
+                                to="/about"
+                                className={`${navBtnBase} ${
+                                    isActiveLink('/about') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
+                                }`}
+                            >
+                                <Info className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
+                                <span className="whitespace-nowrap">About Us</span>
+                                <span
+                                    className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
+                                        isActiveLink('/about') ? 'w-full' : 'w-0 group-hover:w-full'
+                                    }`}
+                                ></span>
+                            </Link>
+
+                            <Link
+                                to="/contact"
+                                className={`${navBtnBase} ${
+                                    isActiveLink('/contact') ? 'text-[#C8102E]' : 'hover:text-[#C8102E]'
+                                }`}
+                            >
+                                <Phone className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
+                                <span className="whitespace-nowrap">Contact Us</span>
+                                <span
+                                    className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
+                                        isActiveLink('/contact') ? 'w-full' : 'w-0 group-hover:w-full'
+                                    }`}
+                                ></span>
+                            </Link>
+                        </div>
+
+                        {/* CENTER SECTION: Brand Lockup */}
+                        <div className="flex items-center justify-center flex-1 min-w-0">
+                            <Link
+                                to="/"
+                                className="flex items-center gap-2 sm:gap-3 group min-w-0"
+                            >
+                                <img
+                                    src="/logo.png"
+                                    alt="Jay Traders Logo"
+                                    className="h-10 sm:h-16 lg:h-20 5xl:h-22 w-auto object-contain shrink-0 group-hover:scale-105 transition-transform duration-200"
+                                />
+                                <span className="jt-brand whitespace-nowrap text-2xl sm:text-3xl lg:text-6xl 3xl:text-5xl font-light text-[#C8102E] group-hover:text-[#a80d26] transition-all duration-200 tracking-wider drop-shadow-[0_1px_2px_rgba(200,16,46,0.15)]">
+                                    Jay Traders
+                                </span>
+                            </Link>
+                        </div>
+
+                        {/* RIGHT SECTION: Brochure & Product Categories */}
+                        <div className="hidden lg:flex items-center justify-end space-x-4 xl:space-x-8 flex-1">
+
+                            <a
+                                href="/catalog/Catalogue-JayTraders.pdf"
+                                download="Catalogue-JayTraders.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`${navBtnBase} hover:text-[#C8102E]`}
+                            >
+                                <FileDown className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
+                                <span className="whitespace-nowrap">Brochure</span>
+                                <span className="absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 w-0 group-hover:w-full"></span>
+                            </a>
+
+                            <div className="relative">
+                                <button
+                                    ref={dropdownBtnRef}
+                                    onClick={toggleDropdown}
+                                    className={`${navBtnBase} focus:outline-none ${
+                                        isDropdownOpen || location.pathname.startsWith('/category')
+                                            ? 'text-[#C8102E]'
+                                            : 'hover:text-[#C8102E]'
+                                    }`}
                                 >
-                                    <div className="px-3 py-2 flex items-center justify-between mb-1 border-b border-[#14171A]/10">
-                                        <span className="jt-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#4B5563]">Explore Catalog</span>
-                                    </div>
+                                    <Grid className="h-5 w-5 xl:h-6 xl:w-6 shrink-0" />
+                                    <span className="whitespace-nowrap">Product Categories</span>
+                                    <ChevronDown className={`h-5 w-5 xl:h-6 xl:w-6 transition-transform duration-200 shrink-0 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                    <span
+                                        className={`absolute -bottom-1 left-0 h-0.5 bg-[#C8102E] transition-all duration-300 ${
+                                            isDropdownOpen || location.pathname.startsWith('/category') ? 'w-full' : 'w-0 group-hover:w-full'
+                                        }`}
+                                    ></span>
+                                </button>
 
-                                    <div className="py-2 space-y-1">
+                                {/* Dropdown Menu Panel — spec-sheet styling: square
+                                    corners, hairline borders, icon squares instead
+                                    of pastel rounded blobs, matches the category
+                                    plates and ledger rows on the homepage. */}
+                                {isDropdownOpen && (
+                                    <div
+                                        ref={dropdownRef}
+                                        className="absolute right-0 mt-3 w-[92vw] max-w-96 bg-white border border-[#14171A]/15 shadow-[0_25px_60px_-20px_rgba(20,23,26,0.35)] z-50 p-3.5 animate-fade-in"
+                                    >
+                                        <div className="px-3 py-2 flex items-center justify-between mb-1 border-b border-[#14171A]/10">
+                                            <span className="jt-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#4B5563]">Explore Catalog</span>
+                                        </div>
+
+                                        <div className="py-2 space-y-1">
+                                            {categoryList.map((cat) => {
+                                                 const IconComp = cat.icon;
+                                                return (
+                                                    <Link
+                                                        key={cat.slug}
+                                                        to={`/category/${cat.slug}`}
+                                                        className="flex items-start p-3 hover:bg-[#EEF0EC] transition-colors duration-150 group"
+                                                        onClick={() => { setIsDropdownOpen(false); setIsMenuOpen(false); }}
+                                                    >
+                                                        <div className="w-10 h-10 flex-shrink-0 rounded-sm bg-[#EEF0EC] border border-[#14171A]/10 flex items-center justify-center group-hover:border-[#C8102E]/40 transition-colors mr-3.5">
+                                                            <IconComp className="h-5 w-5 text-[#1F3A5F]" />
+                                                        </div>
+                                                        <div className="flex-1 pr-2 min-w-0">
+                                                            <div className="flex items-center justify-between">
+                                                                <h4 className="jt-display text-base font-bold uppercase tracking-wide text-[#14171A] group-hover:text-[#C8102E] transition-colors">
+                                                                    {cat.title}
+                                                                </h4>
+                                                                <ChevronRight className="h-4 w-4 text-[#14171A]/30 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 shrink-0" />
+                                                            </div>
+                                                            <p className="text-xs text-[#4B5563] mt-0.5 line-clamp-2 leading-relaxed">
+                                                                {cat.description}
+                                                            </p>
+                                                        </div>
+                                                    </Link>
+                                                );
+                                            })}
+                                        </div>
+
+                                        <div className="pt-2 px-1 border-t border-[#14171A]/10">
+                                            <Link
+                                                to="/contact"
+                                                className="flex items-center justify-between w-full p-3 mt-1 text-xs font-semibold text-[#C8102E] bg-[#C8102E]/8 hover:bg-[#C8102E]/14 transition-colors group"
+                                                onClick={() => { setIsDropdownOpen(false); setIsMenuOpen(false); }}
+                                            >
+                                                <span>Need a custom bulk quotation?</span>
+                                                <div className="flex items-center space-x-1 font-bold">
+                                                    <span>Contact Us</span>
+                                                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                                                </div>
+                                            </Link>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Mobile / Tablet Navigation Toggle */}
+                        <div className="flex items-center lg:hidden shrink-0">
+                            <button
+                                onClick={toggleMenu}
+                                className="p-2.5 sm:p-3 bg-white text-[#14171A] hover:text-[#C8102E] border border-[#14171A]/15 transition-colors"
+                            >
+                                {isMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7 text-[#C8102E]" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7 text-[#C8102E]" />}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Mobile / Tablet Navigation Drawer */}
+                {isMenuOpen && (
+                    <nav className="lg:hidden border-t border-[#14171A]/10 bg-[#EEF0EC] px-4 sm:px-5 pt-4 pb-6 shadow-xl animate-slide-down max-h-[calc(100dvh-4rem)] overflow-y-auto">
+                        <div className="flex flex-col space-y-1.5">
+                            <Link
+                                to="/home"
+                                className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
+                                    isActiveLink('/home') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
+                                }`}
+                                onClick={toggleMenu}
+                            >
+                                <Home className="h-5 w-5 sm:h-6 sm:w-6" />
+                                <span>Home</span>
+                            </Link>
+
+                            <Link
+                                to="/about"
+                                className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
+                                    isActiveLink('/about') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
+                                }`}
+                                onClick={toggleMenu}
+                            >
+                                <Info className="h-5 w-5 sm:h-6 sm:w-6" />
+                                <span>About Us</span>
+                            </Link>
+
+                            <Link
+                                to="/contact"
+                                className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
+                                    isActiveLink('/contact') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
+                                }`}
+                                onClick={toggleMenu}
+                            >
+                                <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
+                                <span>Contact Us</span>
+                            </Link>
+
+                            <a
+                                href="/catalog/Catalogue-JayTraders.pdf"
+                                download="Catalogue-JayTraders.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-widest text-[#14171A] hover:bg-white transition-colors"
+                                onClick={toggleMenu}
+                            >
+                                <FileDown className="h-5 w-5 sm:h-6 sm:w-6" />
+                                <span>Download Brochure</span>
+                            </a>
+
+                            <div className="pt-2 border-t border-[#14171A]/10">
+                                <button
+                                    onClick={toggleDropdown}
+                                    className={`jt-display flex items-center justify-between w-full p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-widest transition-colors ${
+                                        isDropdownOpen ? 'text-[#C8102E] bg-[#C8102E]/10' : 'text-[#14171A] hover:bg-white'
+                                    }`}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <Grid className="h-5 w-5 sm:h-6 sm:w-6" />
+                                        <span>Product Categories</span>
+                                    </div>
+                                    <ChevronDown className={`h-5 w-5 sm:h-6 sm:w-6 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                                </button>
+
+                                {isDropdownOpen && (
+                                    <div className="mt-2 ml-3 sm:ml-4 pl-3 sm:pl-4 border-l-2 border-[#C8102E]/25 space-y-1 py-2">
                                         {categoryList.map((cat) => {
-                                             const IconComp = cat.icon;
+                                            const IconComp = cat.icon;
                                             return (
                                                 <Link
                                                     key={cat.slug}
                                                     to={`/category/${cat.slug}`}
-                                                    className="flex items-start p-3 hover:bg-[#EEF0EC] transition-colors duration-150 group"
+                                                    className="flex items-center gap-3 p-3 text-base sm:text-lg font-semibold text-[#14171A] hover:text-[#C8102E] hover:bg-white transition-colors"
                                                     onClick={() => { setIsDropdownOpen(false); setIsMenuOpen(false); }}
                                                 >
-                                                    <div className="w-10 h-10 flex-shrink-0 rounded-sm bg-[#EEF0EC] border border-[#14171A]/10 flex items-center justify-center group-hover:border-[#C8102E]/40 transition-colors mr-3.5">
-                                                        <IconComp className="h-5 w-5 text-[#1F3A5F]" />
-                                                    </div>
-                                                    <div className="flex-1 pr-2 min-w-0">
-                                                        <div className="flex items-center justify-between">
-                                                            <h4 className="jt-display text-base font-bold uppercase tracking-wide text-[#14171A] group-hover:text-[#C8102E] transition-colors">
-                                                                {cat.title}
-                                                            </h4>
-                                                            <ChevronRight className="h-4 w-4 text-[#14171A]/30 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200 shrink-0" />
-                                                        </div>
-                                                        <p className="text-xs text-[#4B5563] mt-0.5 line-clamp-2 leading-relaxed">
-                                                            {cat.description}
-                                                        </p>
-                                                    </div>
+                                                    <IconComp className="h-5 w-5 text-[#1F3A5F] shrink-0" />
+                                                    <span>{cat.title}</span>
                                                 </Link>
                                             );
                                         })}
                                     </div>
-
-                                    <div className="pt-2 px-1 border-t border-[#14171A]/10">
-                                        <Link
-                                            to="/contact"
-                                            className="flex items-center justify-between w-full p-3 mt-1 text-xs font-semibold text-[#C8102E] bg-[#C8102E]/8 hover:bg-[#C8102E]/14 transition-colors group"
-                                            onClick={() => { setIsDropdownOpen(false); setIsMenuOpen(false); }}
-                                        >
-                                            <span>Need a custom bulk quotation?</span>
-                                            <div className="flex items-center space-x-1 font-bold">
-                                                <span>Contact Us</span>
-                                                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                                            </div>
-                                        </Link>
-                                    </div>
-                                </div>
-                            )}
+                                )}
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Mobile / Tablet Navigation Toggle */}
-                    <div className="flex items-center lg:hidden shrink-0">
-                        <button
-                            onClick={toggleMenu}
-                            className="p-2.5 sm:p-3 bg-white text-[#14171A] hover:text-[#C8102E] border border-[#14171A]/15 transition-colors"
-                        >
-                            {isMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7 text-[#C8102E]" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7 text-[#C8102E]" />}
-                        </button>
-                    </div>
-                </div>
-            </div>
+                    </nav>
+                )}
+            </header>
 
             {/* Scrolling product showcase strip — only on Home page */}
             {(location.pathname === '/home' || location.pathname === '/') && (
@@ -798,92 +911,6 @@ const Navbar = () => {
                         ))}
                     </div>
                 </div>
-            )}
-
-            {/* Mobile / Tablet Navigation Drawer */}
-            {isMenuOpen && (
-                <nav className="lg:hidden border-t border-[#14171A]/10 bg-[#EEF0EC] px-4 sm:px-5 pt-4 pb-6 shadow-xl animate-slide-down max-h-[calc(100dvh-4rem)] overflow-y-auto">
-                    <div className="flex flex-col space-y-1.5">
-                        <Link
-                            to="/home"
-                            className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
-                                isActiveLink('/home') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
-                            }`}
-                            onClick={toggleMenu}
-                        >
-                            <Home className="h-5 w-5 sm:h-6 sm:w-6" />
-                            <span>Home</span>
-                        </Link>
-
-                        <Link
-                            to="/about"
-                            className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
-                                isActiveLink('/about') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
-                            }`}
-                            onClick={toggleMenu}
-                        >
-                            <Info className="h-5 w-5 sm:h-6 sm:w-6" />
-                            <span>About Us</span>
-                        </Link>
-
-                        <Link
-                            to="/contact"
-                            className={`jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-[0.10em] transition-colors ${
-                                isActiveLink('/contact') ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'text-[#14171A] hover:bg-white'
-                            }`}
-                            onClick={toggleMenu}
-                        >
-                            <Phone className="h-5 w-5 sm:h-6 sm:w-6" />
-                            <span>Contact Us</span>
-                        </Link>
-
-                        <a
-                            href="/catalog/Catalogue-JayTraders.pdf"
-                            download="Catalogue-JayTraders.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="jt-display flex items-center gap-3 p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-widest text-[#14171A] hover:bg-white transition-colors"
-                            onClick={toggleMenu}
-                        >
-                            <FileDown className="h-5 w-5 sm:h-6 sm:w-6" />
-                            <span>Download Brochure</span>
-                        </a>
-
-                        <div className="pt-2 border-t border-[#14171A]/10">
-                            <button
-                                onClick={toggleDropdown}
-                                className={`jt-display flex items-center justify-between w-full p-3 sm:p-3.5 text-lg sm:text-xl font-bold uppercase tracking-widest transition-colors ${
-                                    isDropdownOpen ? 'text-[#C8102E] bg-[#C8102E]/10' : 'text-[#14171A] hover:bg-white'
-                                }`}
-                            >
-                                <div className="flex items-center gap-3">
-                                    <Grid className="h-5 w-5 sm:h-6 sm:w-6" />
-                                    <span>Product Categories</span>
-                                </div>
-                                <ChevronDown className={`h-5 w-5 sm:h-6 sm:w-6 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-                            </button>
-
-                            {isDropdownOpen && (
-                                <div className="mt-2 ml-3 sm:ml-4 pl-3 sm:pl-4 border-l-2 border-[#C8102E]/25 space-y-1 py-2">
-                                    {categoryList.map((cat) => {
-                                        const IconComp = cat.icon;
-                                        return (
-                                            <Link
-                                                key={cat.slug}
-                                                to={`/category/${cat.slug}`}
-                                                className="flex items-center gap-3 p-3 text-base sm:text-lg font-semibold text-[#14171A] hover:text-[#C8102E] hover:bg-white transition-colors"
-                                                onClick={() => { setIsDropdownOpen(false); setIsMenuOpen(false); }}
-                                            >
-                                                <IconComp className="h-5 w-5 text-[#1F3A5F] shrink-0" />
-                                                <span>{cat.title}</span>
-                                            </Link>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </nav>
             )}
 
             <style>{`
@@ -971,7 +998,7 @@ const Navbar = () => {
                     .jt-nav-ticker-track { animation: none !important; }
                 }
             `}</style>
-        </header>
+        </>
     );
 };
 

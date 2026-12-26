@@ -8,7 +8,7 @@ export const productLines = [
     description: 'Seamless and ERW pipes for process lines and boilers.',
   },
   {
-    name: 'IBR Fittings & Flanges',
+    name: 'IBR Pipe Fittings',
     slug: 'ibr-materials',
     image: '/images/line-ibr-fittings.webp',
     description: 'Pipe fittings, flanges, and pressure plates for boiler applications.',

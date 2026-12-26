@@ -99,12 +99,12 @@ export function Breadcrumbs({ items }) {
 }
 
 // cutout: the image is a transparent product picture to show whole, not a photo to fill the space.
-export function PageHeader({ title, children, image, cutout, breadcrumbs }) {
+export function PageHeader({ title, children, image, imageAlt, cutout, breadcrumbs }) {
   return (
     <section className="relative isolate overflow-hidden bg-maroon text-white">
       {image && (
         <div className="bore bore-page -z-10 hidden lg:block" aria-hidden="true">
-          <img src={image} alt="" className={cutout ? 'bore-cutout' : 'bg-white'} />
+          <img src={image} alt={imageAlt || title} className={cutout ? 'bore-cutout' : 'bg-white'} />
         </div>
       )}
       <div className="wrap flex flex-col justify-center py-10 sm:py-14 lg:min-h-[21.25rem]">

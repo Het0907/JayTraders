@@ -46,7 +46,7 @@ function ProductShowcase() {
             <img
               key={line.slug}
               src={homeImages[line.slug].hero}
-              alt=""
+              alt={homeImages[line.slug].alt}
               fetchpriority={position === 0 ? 'high' : 'low'}
               className={`bore-cutout ${line.slug === 'industrial-pipes' ? 'bore-cutout-wide' : ''} ${fade(position)}`}
             />
@@ -58,15 +58,12 @@ function ProductShowcase() {
         <div className="lg:max-w-[48%]">
           <p className="mb-4 text-lg text-white/85">Vadodara, India. Since 2008</p>
           <div className="grid" aria-live={playing ? 'off' : 'polite'}>
-            {featuredLines.map((line, position) => {
-              const Heading = position === 0 ? 'h1' : 'h2'; // one main heading per page
-              return (
+            {featuredLines.map((line, position) => (
               <div key={line.slug} aria-hidden={position !== index} className={`col-start-1 row-start-1 ${fade(position)} ${position === index ? '' : 'pointer-events-none select-none'}`}>
-                <Heading className="display text-[2.4rem] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">{line.name}</Heading>
+                <p className="display text-[2.4rem] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">{line.name}</p>
                 <p className="mt-5 max-w-[29rem] text-lg leading-relaxed text-white/85 sm:text-xl sm:leading-relaxed">{line.description}</p>
               </div>
-              );
-            })}
+            ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={`/category/${active.slug}`} onFocus={() => setPlaying(false)} className="btn btn-white">Explore category</Link>
@@ -115,11 +112,13 @@ export default function IndustrialHomepage() {
   return (
     <div>
       <Seo
-        title="Jay Traders | IBR Pipes, Fittings & Valves Supplier in Vadodara"
-        description="Industrial pipes, IBR fittings and flanges, valves, engineering hardware and pharma packaging from Makarpura GIDC, Vadodara. Dispatch across India in 48–72 hours."
+        title="Jay Traders | IBR Pipes, Fittings, Valves & Engineering Hardware Supplier in Vadodara"
+        description="Industrial pipes, IBR pipe fittings, flanges, valves, engineering hardware and pharma packaging from Vadodara."
         path="/"
         showBusiness
       />
+      {/* The banner names repeat in the catalog below, so the page has one main heading of its own. */}
+      <h1 className="sr-only">Jay Traders: industrial pipes, IBR fittings, valves and engineering hardware in Vadodara</h1>
       <ProductShowcase />
 
       <section aria-label="Supply and dispatch" className="border-b border-mill">

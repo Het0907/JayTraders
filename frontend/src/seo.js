@@ -43,8 +43,15 @@ const breadcrumbSchema = (site, crumbs) => ({
   })),
 });
 
+// Google shows about 150 characters, so longer descriptions end at a whole word.
+const shorten = (text) => {
+  const line = (text || '').replace(/\s+/g, ' ').trim();
+  return line.length <= 150 ? line : line.slice(0, 148).replace(/[\s,.;:]+\S*$/, '') + '…';
+};
+
 // Returns the tags for one page as [tag name, attributes, text].
-export function headTags({ title, description, path, crumbs, showBusiness, noindex }, site) {
+export function headTags({ title, description: fullDescription, path, crumbs, showBusiness, noindex }, site) {
+  const description = shorten(fullDescription);
   const tags = [['title', {}, title]];
   if (description) tags.push(['meta', { name: 'description', content: description }]);
   if (noindex) return [...tags, ['meta', { name: 'robots', content: 'noindex' }]];

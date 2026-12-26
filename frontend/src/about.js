@@ -28,12 +28,12 @@ const categories = [
 const AboutUs = () => (
   <div>
     <Seo
-      title="About Jay Traders | Industrial Material Supplier in Vadodara Since 2008"
-      description="Jay Traders supplies certified industrial pipes, IBR boiler fittings, valves, engineering hardware and pharma packaging from Makarpura GIDC, Vadodara, since 2008."
+      title="About Jay Traders | Industrial Supplier in Vadodara Since 2008"
+      description="Since 2008, Jay Traders has supplied certified industrial pipes, IBR boiler fittings, valves and engineering hardware from Makarpura GIDC, Vadodara."
       path="/about"
       crumbs={[['Home', '/'], ['About us', '/about']]}
     />
-    <PageHeader title="Engineering Reliability & Quality Materials For Over 17 Years" image="/images/page-pipes.webp" cutout>
+    <PageHeader title="Engineering Reliability & Quality Materials For Over 17 Years" image="/images/page-pipes.webp" cutout imageAlt="Stack of IBR seamless steel pipes">
       <p>Jay Traders is a premier stockist and trading enterprise supplying certified industrial pipes, IBR boiler fittings, valves, engineering hardware, and pharmaceutical sterile materials across India.</p>
     </PageHeader>
 
@@ -89,7 +89,7 @@ const AboutUs = () => (
           {categories.map((line) => (
             <li key={line.slug}>
               <Link to={`/category/${line.slug}`} className="group block">
-                <img src={findLine(line.slug).image} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-white object-cover" />
+                <img src={findLine(line.slug).image} alt={line.title} loading="lazy" className="aspect-square w-full rounded-lg bg-white object-cover" />
                 <h3 className="mt-3 text-lg font-semibold leading-snug group-hover:text-crimson group-hover:underline group-hover:underline-offset-4">{line.title}</h3>
                 <p className="mt-1 leading-snug text-steel">{line.desc}</p>
               </Link>

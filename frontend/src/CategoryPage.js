@@ -55,7 +55,7 @@ export default function CategoryPage() {
               {types.map((type) => (
                 <li key={type.name}>
                   <Link to={'/category/' + categorySlug + '/' + encodeURIComponent(type.name)} className="group block">
-                    <ProductImage src={type.image} alt="" className="aspect-[4/3] rounded-lg border border-mill p-4 group-hover:border-graphite" />
+                    <ProductImage src={type.image} alt={type.name} className="aspect-[4/3] rounded-lg border border-mill p-4 group-hover:border-graphite" />
                     <h3 className="mt-4 text-xl font-semibold leading-snug group-hover:text-crimson group-hover:underline group-hover:underline-offset-4">{type.name}</h3>
                     {type.brands.length > 0 && <p className="mt-1 text-steel">{type.brands.join(', ')}</p>}
                   </Link>

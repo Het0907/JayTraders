@@ -15,8 +15,8 @@ const Footer = () => (
   <footer className="bg-graphite text-white">
     <div className="wrap grid gap-x-10 gap-y-10 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,3fr)_minmax(0,3fr)] lg:pt-16">
       <div>
-        <Link to="/" className="inline-flex items-center gap-3 rounded-lg bg-white py-2.5 pl-3 pr-5 text-crimson">
-          <img src="/images/jay-traders-mark-lg.webp" alt="" className="h-12 w-auto" />
+        <Link to="/" aria-label="Jay Traders home" className="inline-flex items-center gap-3 rounded-lg bg-white py-2.5 pl-3 pr-5 text-crimson">
+          <img src="/images/jay-traders-mark-lg.webp" alt="Jay Traders logo" className="h-12 w-auto" />
           <span className="brand-name text-[1.7rem]">Jay Traders</span>
         </Link>
         <p className="mt-5 max-w-sm leading-relaxed text-white/85">

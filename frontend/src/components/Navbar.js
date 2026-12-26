@@ -80,7 +80,7 @@ const Navbar = () => {
             className={`sticky top-0 z-50 border-b border-mill bg-white transition-transform duration-200 motion-reduce:transition-none ${hidden ? '-translate-y-full' : 'translate-y-0'}`}>
             <div className="wrap flex h-[4.5rem] items-center justify-between gap-3 lg:h-24">
                 <Link to="/" onClick={closeMenus} aria-label="Jay Traders home" className="flex shrink-0 items-center gap-2.5 text-crimson lg:gap-3.5">
-                    <img src="/images/jay-traders-mark-lg.webp" alt="" className="h-[3.375rem] w-auto lg:h-[4.625rem]" />
+                    <img src="/images/jay-traders-mark-lg.webp" alt="Jay Traders logo" className="h-[3.375rem] w-auto lg:h-[4.625rem]" />
                     <span className="brand-name whitespace-nowrap text-[1.8rem] min-[380px]:text-[2.35rem] lg:text-[2.6rem] xl:text-[3.25rem]">Jay Traders</span>
                 </Link>
                 <button ref={menuButton} type="button" aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} aria-expanded={isMenuOpen} aria-controls="site-navigation"

@@ -18,7 +18,15 @@ const storage = multer.diskStorage({
     },
 });
 
-const upload = multer({ storage });
+const upload = multer({
+    storage,
+    limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+    // Photos only: other files could carry harmful code.
+    fileFilter: (req, file, cb) => {
+        const isPhoto = /^image\/(jpeg|png|webp)$/.test(file.mimetype) && /\.(jpe?g|png|webp)$/i.test(file.originalname);
+        cb(isPhoto ? null : Object.assign(new Error('Only JPG, PNG or WebP photos can be uploaded.'), { status: 400 }), isPhoto);
+    }
+});
 
 // Function to standardize image
 async function standardizeImage(inputPath, outputPath) {
@@ -143,10 +151,10 @@ router.get('/', async (req, res) => {
     try {
         const query = {};
         if (req.query.parentCategory) {
-            query.parentCategory = req.query.parentCategory;
+            query.parentCategory = String(req.query.parentCategory);
         } else if (req.query.parentCategorySlug) {
             // If parentCategorySlug is provided, find the parent category by slug first
-            const parentCategory = await Category.findOne({ slug: req.query.parentCategorySlug });
+            const parentCategory = await Category.findOne({ slug: String(req.query.parentCategorySlug) });
             if (parentCategory) {
                 query.parentCategory = parentCategory._id;
             } else {
@@ -319,8 +327,6 @@ router.post('/:mainCategorySlug/subcategories', upload.single('image'), async (r
         }
 
         console.log('Backend: Received subcategory add request.');
-        console.log('Backend: req.body =', req.body);
-        console.log('Backend: req.file =', req.file);
 
         let imagePath = req.body.image || mainCategory.image;
 

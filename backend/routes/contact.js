@@ -5,6 +5,18 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
+const rateLimit = require('../middleware/rateLimit');
+
+const contactLimit = rateLimit({
+  max: 8,
+  minutes: 60,
+  message: 'Too many messages were sent. Please try again later or contact us directly by phone.',
+});
+
+// Form text goes into an email, so anything that could act as HTML is made harmless.
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const maxLength = { name: 120, email: 200, phone: 40, company: 200, subject: 120, message: 10000 };
+
 // Map subject keys to clean titles
 const subjectMap = {
   'engineering-hardware': 'Engineering Hardware Inquiry',
@@ -291,11 +303,24 @@ async function sendViaSMTP({ to, replyTo, subject, html }) {
 }
 
 // POST /api/contact (mounted on /api/contact in server.js, so route is '/')
-router.post('/', async (req, res) => {
-  const { name, email, phone, company, subject, message } = req.body;
+router.post('/', contactLimit, async (req, res) => {
+  const form = {};
+  for (const [field, max] of Object.entries(maxLength)) {
+    const value = req.body?.[field] ?? '';
+    if (typeof value !== 'string' || value.length > max) {
+      return res.status(400).json({ message: `Please check the ${field} field.` });
+    }
+    // Only the message may have more than one line.
+    form[field] = field === 'message' ? value.trim() : value.replace(/[\r\n]+/g, ' ').trim();
+  }
+  const { name, email, phone, company, subject, message } = form;
 
   if (!name || !email || !subject || !message) {
     return res.status(400).json({ message: 'Name, email, subject, and message are required fields.' });
+  }
+
+  if (!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(email)) {
+    return res.status(400).json({ message: 'Please enter a valid email address.' });
   }
 
   const now = new Date();
@@ -307,8 +332,16 @@ router.post('/', async (req, res) => {
 
   const adminRecipient = process.env.ADMIN_EMAIL_RECEIVER || 'jaytraders2008@yahoo.com';
   const emailSubject = `New Inquiry [${getSubjectLabel(subject)}] from ${name}`;
-  const adminHtml = generateAdminEmailHtml({ name, email, phone, company, subject, message, receivedAt });
-  const userHtml = generateUserConfirmationHtml({ name, subject });
+  const adminHtml = generateAdminEmailHtml({
+    name: escapeHtml(name),
+    email: escapeHtml(email),
+    phone: escapeHtml(phone),
+    company: escapeHtml(company),
+    subject: escapeHtml(subject),
+    message: escapeHtml(message),
+    receivedAt,
+  });
+  const userHtml = generateUserConfirmationHtml({ name: escapeHtml(name), subject: escapeHtml(subject) });
 
   try {
     // 1. If RESEND_API_KEY is configured, send via Resend HTTPS API (Best for Render)
@@ -359,8 +392,7 @@ router.post('/', async (req, res) => {
   } catch (error) {
     console.error('Email sending error on server:', error.message || error);
     return res.status(500).json({
-      message: error.message || 'Failed to deliver message. Please contact us directly by phone.',
-      code: error.code,
+      message: 'Failed to deliver message. Please contact us directly by phone.',
     });
   }
 });

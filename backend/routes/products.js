@@ -11,9 +11,10 @@ router.get('/', async (req, res) => {
         
         // Filter by category
         if (req.query.category) {
-            let catQuery = mongoose.Types.ObjectId.isValid(req.query.category)
-                ? { _id: req.query.category }
-                : { slug: req.query.category };
+            const wanted = String(req.query.category);
+            let catQuery = mongoose.Types.ObjectId.isValid(wanted)
+                ? { _id: wanted }
+                : { slug: wanted };
             const category = await Category.findOne(catQuery);
             if (category) {
                 const subcategories = await Category.find({ parentCategory: category._id });
@@ -24,7 +25,7 @@ router.get('/', async (req, res) => {
 
         // Filter by brand
         if (req.query.brand) {
-            query.brand = req.query.brand;
+            query.brand = String(req.query.brand);
         }
 
         // Filter by price range
@@ -151,8 +152,9 @@ const updateProductHandler = async (req, res) => {
             return res.status(404).json({ message: 'Product not found' });
         }
 
-        Object.keys(req.body).forEach(key => {
-            product[key] = req.body[key];
+        // Only these details can be changed.
+        ['name', 'slug', 'description', 'brand', 'category', 'specifications', 'variants', 'features', 'image', 'isActive', 'order'].forEach(key => {
+            if (req.body[key] !== undefined) product[key] = req.body[key];
         });
 
         const updatedProduct = await product.save();

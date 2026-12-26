@@ -2,19 +2,13 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import ListProducts from './admin/ListProducts';
-import AddItems from './admin/AddItems';
 import Home from './IndustrialHomepage';
 import Navbar from './components/Navbar';
 import AboutUs from './about';
 import ContactUs from './contactus';
-import AdminDashboard from './AdminDashboard';
-import EditItems from './admin/EditItems';
-import RemoveItems from './admin/RemoveItems';
 import CategoryPage from './CategoryPage';
 import CategoryProducts from './CategoryProducts';
 import ProductDetail from './ProductDetail';
-import AdminRoute from './components/AdminRoute';
 import Footer from './components/Footer';
 import BrandVariants from './components/BrandVariants';
 import ScrollToTop from './components/ScrollToTop';
@@ -65,47 +59,6 @@ export function AppRoutes() {
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/contact" element={<ContactUs />} />
-          {/* Admin routes, also protected */}
-          <Route
-            path="/admin"
-            element={
-              <AdminRoute>
-                <AdminDashboard />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/list"
-            element={
-              <AdminRoute>
-                <ListProducts />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/edit"
-            element={
-              <AdminRoute>
-                <EditItems />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/add"
-            element={
-              <AdminRoute>
-                <AddItems />
-              </AdminRoute>
-            }
-          />
-          <Route
-            path="/admin/remove"
-            element={
-              <AdminRoute>
-                <RemoveItems />
-              </AdminRoute>
-            }
-          />
           <Route path="/category/:categorySlug" element={<CategoryPage />} />
           <Route path="/category/:categorySlug/:subcategorySlug" element={<CategoryProducts />} />
           <Route path="/category/:categorySlug/:subcategorySlug/:brandSlug" element={<BrandVariants />} />

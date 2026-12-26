@@ -4,31 +4,31 @@ export const productLines = [
   {
     name: 'Industrial Pipes',
     slug: 'industrial-pipes',
-    image: '/images/industrial-pipes.webp',
+    image: '/images/line-pipes.webp',
     description: 'Seamless and ERW pipes for process lines and boilers.',
   },
   {
     name: 'IBR Fittings & Flanges',
     slug: 'ibr-materials',
-    image: '/images/ibr-fittings.webp',
+    image: '/images/line-ibr-fittings.webp',
     description: 'Pipe fittings, flanges, and pressure plates for boiler applications.',
   },
   {
     name: 'Industrial Valves',
     slug: 'industrial-valves',
-    image: '/images/industrial-valves.webp',
+    image: '/images/line-valves.webp',
     description: 'Gate, globe, ball, and pneumatic valves for flow control.',
   },
   {
     name: 'Engineering Hardware',
     slug: 'engineering-hardware',
-    image: '/images/engineering-hardware.webp',
+    image: '/images/line-hardware.webp',
     description: 'Welding consumables, abrasives, and workshop tools.',
   },
   {
     name: 'Pharma Materials',
     slug: 'pharma-materials',
-    image: '/images/pharma-materials.webp',
+    image: '/images/line-pharma.webp',
     description: 'Moisture-barrier aluminium packaging for pharmaceutical storage.',
   },
 ];
@@ -39,3 +39,9 @@ export const business = {
   address: '303/1/2 Makarpura GIDC, near Telephone Exchange, Vadodara, Gujarat 390010',
   directions: 'https://www.google.com/maps/search/?api=1&query=Jay+Traders+Makarpura+GIDC+Vadodara',
 };
+
+export const telHref = (phone) => 'tel:' + phone.replace(/\s/g, '');
+
+export const quoteHref = (product) => '/contact?product=' + encodeURIComponent(product);
+
+export const findLine = (slug) => productLines.find((line) => line.slug === (slug || '').toLowerCase().trim());

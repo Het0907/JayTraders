@@ -4,9 +4,8 @@ import { PageHeader, QuoteBand } from './components/ui';
 import { Seo } from './seo';
 
 const facts = [
-  ['Trading Since', '2008'],
-  ['Industrial Clients', '500+'],
-  ['Core Verticals', '5'],
+  ['Since', '2008'],
+  ['Industrial Clients', '100+'],
   ['IBR Compliant', '100%'],
 ];
 
@@ -33,29 +32,67 @@ const AboutUs = () => (
       path="/about"
       crumbs={[['Home', '/'], ['About us', '/about']]}
     />
-    <PageHeader title="Engineering Reliability & Quality Materials For Over 17 Years" image="/images/page-pipes.webp" cutout imageAlt="Stack of IBR seamless steel pipes">
-      <p>Jay Traders is a premier stockist and trading enterprise supplying certified industrial pipes, IBR boiler fittings, valves, engineering hardware, and pharmaceutical sterile materials across India.</p>
+    <PageHeader title="Engineering Reliability & Quality Materials For Over 18 Years" image="/images/page-pipes.webp" cutout imageAlt="Stack of IBR seamless steel pipes">
+      <p>Jay Traders is a trusted stockist and supplier of industrial pipes, IBR-certified boiler fittings, valves, engineering hardware, and pharmaceutical sterile materials, committed to delivering quality products and reliable service.</p>
     </PageHeader>
 
-    <section className="wrap grid gap-x-20 gap-y-12 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:py-24">
-      <div>
-        <p className="mb-3 text-lg text-steel">Company Profile & Heritage</p>
-        <h2 className="h-section max-w-2xl">From Makarpura GIDC to Pan-India Industrial Partner</h2>
-        <div className="mt-7 max-w-[42rem] space-y-5 text-lg leading-relaxed">
-          <p>Founded in 2008 in the industrial belt of Makarpura GIDC, Vadodara, Jay Traders was established with a clear mandate: to eliminate delays and quality rejections in industrial supply chains.</p>
-          <p>Over the past 17 years, we have scaled our warehouse stock and technical sourcing capabilities to become a dependable single-source vendor for power plants, chemical refineries, pharmaceutical manufacturing units, and engineering contractors.</p>
-          <p>Whether supplying heavy-gauge IBR certified pressure fittings or critical cleanroom pharmaceutical packaging materials, every consignment is inspected and verified before dispatch.</p>
-        </div>
+      <section className="wrap grid gap-x-20 gap-y-12 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:py-24">
+    <div>
+      <p className="mb-3 text-lg text-steel">
+        Company Profile & Heritage
+      </p>
+
+      <h2 className="h-section max-w-2xl">
+        Your Trusted Industrial Supply Partner Since 2008
+      </h2>
+
+      <div className="mt-7 max-w-[42rem] space-y-5 text-lg leading-relaxed">
+        <p>
+          Established in 2008, Jay Traders is a trusted supplier of
+          industrial and engineering products, committed to delivering
+          quality, reliability, and exceptional customer service.
+        </p>
+
+        <p>
+          With over 18 years of industry experience, we offer a
+          comprehensive range of engineering hardware, pharmaceutical
+          materials, and IBR-certified products. We cater to the diverse
+          requirements of pharmaceutical companies, power plants,
+          chemical industries, manufacturing units, and engineering
+          contractors.
+        </p>
+
+        <p>
+          At Jay Traders, we understand the importance of quality,
+          precision, and timely delivery in industrial operations.
+          Our extensive product range, strong supplier network, and
+          industry expertise enable us to provide efficient and
+          dependable sourcing solutions tailored to our customers'
+          requirements.
+        </p>
+
+        <p>
+          We believe in building long-term business relationships
+          through integrity, transparency, consistent quality, and
+          competitive pricing. Our commitment goes beyond supplying
+          products — we strive to be a dependable partner in our
+          customers' operational success and continued growth.
+        </p>
       </div>
-      <dl className="self-start border-t border-mill lg:mt-2">
-        {facts.map(([label, value]) => (
-          <div key={label} className="flex items-baseline justify-between gap-6 border-b border-mill py-4">
-            <dt className="text-lg text-steel">{label}</dt>
-            <dd className="display text-3xl">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    </div>
+
+    <dl className="self-start border-t border-mill lg:mt-2">
+      {facts.map(([label, value]) => (
+        <div
+          key={label}
+          className="flex items-baseline justify-between gap-6 border-b border-mill py-4"
+        >
+          <dt className="text-lg text-steel">{label}</dt>
+          <dd className="display text-3xl">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
 
     <section className="bg-graphite text-white">
       <div className="wrap grid gap-x-20 gap-y-12 py-16 md:grid-cols-2 lg:py-20">

@@ -49,8 +49,10 @@ const shorten = (text) => {
   return line.length <= 150 ? line : line.slice(0, 148).replace(/[\s,.;:]+\S*$/, '') + '…';
 };
 
+// title is what the browser tab shows; shareTitle (optional) is a longer one for WhatsApp and
+// other shared links.
 // Returns the tags for one page as [tag name, attributes, text].
-export function headTags({ title, description: fullDescription, path, crumbs, showBusiness, noindex }, site) {
+export function headTags({ title, shareTitle, description: fullDescription, path, crumbs, showBusiness, noindex }, site) {
   const description = shorten(fullDescription);
   const tags = [['title', {}, title]];
   if (description) tags.push(['meta', { name: 'description', content: description }]);
@@ -61,7 +63,7 @@ export function headTags({ title, description: fullDescription, path, crumbs, sh
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: siteName }],
     ['meta', { property: 'og:locale', content: 'en_IN' }],
-    ['meta', { property: 'og:title', content: title }],
+    ['meta', { property: 'og:title', content: shareTitle || title }],
     ['meta', { property: 'og:description', content: description }],
     ['meta', { property: 'og:url', content: url }],
     ['meta', { property: 'og:image', content: site + defaultImage }],

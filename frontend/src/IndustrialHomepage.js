@@ -112,7 +112,8 @@ export default function IndustrialHomepage() {
   return (
     <div>
       <Seo
-        title="Jay Traders | IBR Pipes, Fittings, Valves & Engineering Hardware Supplier in Vadodara"
+        title="Jay Traders"
+        shareTitle="Jay Traders | IBR Pipes, Fittings, Valves & Engineering Hardware Supplier in Vadodara"
         description="Industrial pipes, IBR pipe fittings, flanges, valves, engineering hardware and pharma packaging from Vadodara."
         path="/"
         showBusiness
